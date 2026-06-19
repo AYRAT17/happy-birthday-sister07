@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜 Happy Birthday! 💜</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #0a0a1a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон с частицами */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            animation: float linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        /* Hero секция */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a0533 0%, #2d1b69 30%, #4a1a8a 60%, #1a0533 100%);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(180, 100, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(255, 100, 200, 0.3) 0%, transparent 50%);
+        }
+
+        .hero-photo-container {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 5px solid #b464ff;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 0 60px rgba(180, 100, 255, 0.8), 0 0 100px rgba(255, 100, 200, 0.4);
+            z-index: 1;
+            animation: photoGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes photoGlow {
+            from { box-shadow: 0 0 40px rgba(180, 100, 255, 0.6), 0 0 80px rgba(255, 100, 200, 0.3); }
+            to { box-shadow: 0 0 60px rgba(180, 100, 255, 0.9), 0 0 120px rgba(255, 100, 200, 0.5); }
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .neon-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            text-align: center;
+            color: #fff;
+            text-shadow: 
+                0 0 10px #b464ff,
+                0 0 20px #b464ff,
+                0 0 40px #b464ff,
+                0 0 80px #ff64c8,
+                0 0 120px #ff64c8;
+            animation: neonPulse 2s ease-in-out infinite alternate;
+            z-index: 1;
+            padding: 0 20px;
+            line-height: 1.2;
+        }
+
+        @keyframes neonPulse {
+            from {
+                text-shadow: 
+                    0 0 10px #b464ff,
+                    0 0 20px #b464ff,
+                    0 0 40px #b464ff,
+                    0 0 80px #ff64c8;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #b464ff,
+                    0 0 40px #b464ff,
+                    0 0 60px #b464ff,
+                    0 0 100px #ff64c8,
+                    0 0 150px #ff64c8;
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            margin-top: 20px;
+            color: #e0b0ff;
+            z-index: 1;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .korean-text {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-top: 10px;
+            color: #ffb0e0;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Секция с пожеланиями */
+        .wishes-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #1a0533 0%, #0d0d2b 100%);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-family: 'Pacifico', cursive;
+            color: #b464ff;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(180, 100, 255, 0.5);
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .wish-card {
+            background: linear-gradient(135deg, rgba(180, 100, 255, 0.1), rgba(255, 100, 200, 0.1));
+            border: 1px solid rgba(180, 100, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .wish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(180, 100, 255, 0.3);
+        }
+
+        .wish-card .emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .wish-card h3 {
+            color: #e0b0ff;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .wish-card p {
+            color: #c0a0d0;
+            line-height: 1.6;
+        }
+
+        /* Секция Photocards */
+        .photocards-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #0d0d2b 0%, #1a0533 100%);
+        }
+
+        .photocards-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .photocard {
+            width: 220px;
+            height: 320px;
+            background: linear-gradient(135deg, #2d1b69, #4a1a8a);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(180, 100, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(180, 100, 255, 0.3);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photocard::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .photocard:hover {
+            transform: rotate(3deg) scale(1.05);
+            z-index: 10;
+        }
+
+        .photocard-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photocard-placeholder {
+            font-size: 5rem;
+            color: #b464ff;
+        }
+
+        /* Галерея воспоминаний */
+        .gallery-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #1a0533 0%, #0d0d2b 100%);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(180, 100, 255, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 15px;
+            text-align: center;
+            color: #e0b0ff;
+            font-size: 1.1rem;
+            background: rgba(180, 100, 255, 0.1);
+        }
+
+        /* Секция цитат */
+        .quotes-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #0d0d2b 0%, #1a0533 100%);
+            text-align: center;
+        }
+
+        .quote-box {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            padding: 40px;
+            background: rgba(180, 100, 255, 0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(180, 100, 255, 0.3);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0b0ff;
+            font-style: italic;
+        }
+
+        .quote-box .author {
+            margin-top: 20px;
+            color: #b464ff;
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        /* Финальная секция */
+        .final-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, #0d0d2b 0%, #1a0533 100%);
+        }
+
+        .heart-animation {
+            font-size: 5rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .final-message {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-family: 'Pacifico', cursive;
+            color: #ff64c8;
+            text-shadow: 0 0 20px rgba(255, 100, 200, 0.5);
+            margin: 20px 0;
+        }
+
+        .borahae {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #b464ff;
+            margin-top: 20px;
+            letter-spacing: 8px;
+            font-weight: 900;
+        }
+
+        .final-text {
+            margin-top: 30px;
+            color: #c0a0d0;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* Музыкальная кнопка */
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #b464ff, #ff64c8);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(180, 100, 255, 0.5);
+            transition: transform 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-btn.playing {
+            animation: none;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .photocard {
+                width: 160px;
+                height: 240px;
+            }
+            
+            .gallery-item img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Анимированные частицы -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero секция -->
+    <section class="hero">
+        <div class="hero-photo-container">
+            <!-- ЗАМЕНИ: images/sister-main.jpg на путь к главному фото сестры -->
+            <img src="images/18993ec8-232a-45e7-96eb-80515ab6c6c7.jpg" alt="Именинница" class="hero-photo" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'photocard-placeholder\'></div>'">
+        </div>
+        <h1 class="neon-title">Happy Birthday!</h1>
+        <p class="subtitle">✨ С Днём Рождения, любимая сестрёнка! ✨</p>
+        <p class="korean-text">생일 축하해! 💜</p>
+    </section>
+
+    <!-- Пожелания -->
+    <section class="wishes-section">
+        <h2 class="section-title">💜 Мои пожелания 💜</h2>
+        <div class="wishes-grid">
+            <div class="wish-card">
+                <div class="emoji">🌟</div>
+                <h3>Сияй ярко!</h3>
+                <p>Пусть каждый твой день будет наполнен светом и радостью, как сцена любимого айдолa!</p>
+            </div>
+            <div class="wish-card">
+                <div class="emoji">💜</div>
+                <h3>Любви и счастья!</h3>
+                <p>Желаю тебе настоящей любви, верных друзей и бесконечного счастья. Borahae!</p>
+            </div>
+            <div class="wish-card">
+                <div class="emoji"></div>
+                <h3>Мечтай смело!</h3>
+                <p>Пусть все твои мечты сбываются, а жизнь будет похожа на лучший концерт!</p>
+            </div>
+            <div class="wish-card">
+                <div class="emoji">👑</div>
+                <h3>Будь королевой!</h3>
+                <p>Ты самая лучшая сестра! Помни, что ты особенная и уникальная, как настоящий айдол!</p>
+            </div>
+            <div class="wish-card">
+                <div class="emoji">🌸</div>
+                <h3>Здоровья и удачи!</h3>
+                <p>Крепкого здоровья, удачи во всех начинаниях и пусть каждый день приносит улыбку!</p>
+            </div>
+            <div class="wish-card">
+                <div class="emoji">💫</div>
+                <h3>Вдохновения!</h3>
+                <p>Пусть музыка, искусство и красота окружают тебя каждый день!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photocards секция -->
+    <section class="photocards-section">
+        <h2 class="section-title">💜 Твои Photocards 💜</h2>
+        <div class="photocards-container">
+            <!-- ЗАМЕНИ: пути к фото на свои -->
+            <div class="photocard">
+                <img src="images/IMG_20260619_120541_342.jpg" alt="Фото 1" class="photocard-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'photocard-placeholder\'></div>'">
+            </div>
+            <div class="photocard">
+                <img src="images/IMG_20260619_120558_015.jpg" alt="Фото 2" class="photocard-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'photocard-placeholder\'></div>'">
+            </div>
+            <div class="photocard">
+                <img src="images/IMG_20260619_120048_451.jpg" alt="Фото 3" class="photocard-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'photocard-placeholder\'></div>'">
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Галерея воспоминаний -->
+    <section class="gallery-section">
+        <h2 class="section-title">💜 Поздравления 💜</h2>
+        <div class="gallery-grid">
+            <!-- ЗАМЕНИ: пути к фото и подписи -->
+            <div class="gallery-item">
+                <img src="images/4927f9c8b9e1ba2b5f6fbc954ee6bc0e.jpg" alt="от Юнги тебе" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22350%22%3E%3Crect fill=%22%232d1b69%22 width=%22400%22 height=%22350%22/%3E%3Ctext fill=%22%23b464ff%22 font-size=%2220%22 x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EФото 1%3C/text%3E%3C/svg%3E'">
+                <div class="gallery-caption">от Юнги тебе 💜</div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/203c07dc0b2ed2ded2b3dbca20bcdf6c.jpg" alt="от BTS тебе" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22350%22%3E%3Crect fill=%22%232d1b69%22 width=%22400%22 height=%22350%22/%3E%3Ctext fill=%22%23b464ff%22 font-size=%2220%22 x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EФото 2%3C/text%3E%3C/svg%3E'">
+                <div class="gallery-caption">от BTS тебе ⭐</div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/c7da5aa0-7043-4ef2-9be1-1f38a617e15f.jpg" alt="от меня тебе" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22350%22%3E%3Crect fill=%22%232d1b69%22 width=%22400%22 height=%22350%22/%3E%3Ctext fill=%22%23b464ff%22 font-size=%2220%22 x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EФото 3%3C/text%3E%3C/svg%3E'">
+                <div class="gallery-caption">от твоего брата тебе 🌸</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цитаты -->
+    <section class="quotes-section">
+        <h2 class="section-title">💜 Вдохновение 💜</h2>
+        <div class="quote-box">
+            <p>"Speak yourself! Don't be trapped in someone else's dream. You are the author of your own life story."</p>
+            <p class="author">— BTS 💜</p>
+        </div>
+        <div class="quote-box">
+            <p>"Life is a journey, not a destination. Enjoy every moment and make it your own masterpiece."</p>
+            <p class="author">— Для моей любимой сестры 💜</p>
+        </div>
+    </section>
+
+    <!-- Финальная секция -->
+    <section class="final-section">
+        <div class="heart-animation">💜</div>
+        <h2 class="final-message">С Днём Рождения!</h2>
+        <p class="borahae">B O R A H A E 💜</p>
+        <p class="final-text">
+            Ты — моя звезда, мой айдол, моя вдохновляющая сестра! 🌟<br>
+            Пусть этот год принесёт тебе только счастье и успех! ✨
+        </p>
+    </section>
+
+    <!-- Кнопка музыки -->
+    <button class="music-btn" id="musicBtn" title="Включить музыку">🎵</button>
+
+    <!-- Аудио элемент -->
+    <!-- ЗАМЕНИ: song.mp3 на путь к твоему музыкальному файлу -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Создание анимированных частиц
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const symbols = ['💜', '⭐', '✨', '🌟', '💫', '🎶', '❤️', '💗', '🌸'];
+            
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Анимация появления элементов при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.wish-card, .photocard, .quote-box, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(el);
+        });
+
+        // Управление музыкой
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.textContent = '🎵';
+                musicBtn.classList.remove('playing');
+            } else {
+                music.play().catch(e => {
+                    alert('Нажми на кнопку ещё раз, чтобы включить музыку!');
+                });
+                musicBtn.textContent = '🔊';
+                musicBtn.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Конфетти при клике
+        document.addEventListener('click', (e) => {
+            // Не создаём конфетти если клик по кнопке музыки
+            if (e.target === musicBtn) return;
+            
+            for (let i = 0; i < 8; i++) {
+                const confetti = document.createElement('div');
+                confetti.textContent = ['💜', '⭐', '✨', '🎶', '❤️'][Math.floor(Math.random() * 5)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = e.clientX + (Math.random() - 0.5) * 50 + 'px';
+                confetti.style.top = e.clientY + (Math.random() - 0.5) * 50 + 'px';
+                confetti.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '9999';
+                confetti.style.transition = 'all 1.5s ease-out';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.style.transform = `translate(${(Math.random() - 0.5) * 300}px, -${Math.random() * 300 + 150}px) rotate(${Math.random() * 720}deg)`;
+                    confetti.style.opacity = '0';
+                }, 10);
+                
+                setTimeout(() => confetti.remove(), 1500);
+            }
+        });
+
+        // Приветствие в консоли
+        console.log('%c💜 Happy Birthday! 💜', 'font-size: 30px; color: #b464ff; font-weight: bold;');
+        console.log('%cСделано с любовью для самой лучшей сестры!', 'font-size: 14px; color: #e0b0ff;');
+    </script>
+</body>
+</html>
